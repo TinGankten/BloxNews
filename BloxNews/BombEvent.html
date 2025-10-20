@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bomb Event</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/png" href="img/BloxNewsLogo.png">
+  <style>
+  body {
+    background-color: rgb(237, 203, 199);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .nav {
+    display: flex;
+    height: 75px;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgb(135, 68, 68);
+    padding: 0 10%;
+    position: relative;
+  }
+
+  .nav > img {
+    height: 50px;
+    width: 100px;
+  }
+
+  .nav > div > ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+  }
+
+  .nav li {
+    color: rgb(219, 179, 97);
+    font-size: 30px;
+    position: relative;
+  }
+
+  .nav a {
+    color: rgb(219, 179, 97);
+    font-size: 30px;
+  }
+
+  .nav > div > ul > li > ul {
+    display: none;
+    position: absolute;
+    background-color: rgb(173, 97, 97);
+    list-style: none;
+    padding: 10px;
+    border-radius: 10px;
+    top: 100%;
+    left: 0;
+  }
+
+  .nav > div > ul > li:hover > ul {
+    display: block;
+  }
+
+  /* ===== Nút menu (chỉ hiện khi thu nhỏ) ===== */
+  .menu-toggle {
+    display: none;
+    font-size: 35px;
+    color: rgb(219, 179, 97);
+    cursor: pointer;
+  }
+
+  /* ===== Responsive cho màn hình nhỏ ===== */
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: block;
+    }
+
+    .nav > div > ul {
+      display: none;
+      flex-direction: column;
+      background-color: rgb(135, 68, 68);
+      width: 100%;
+      position: absolute;
+      top: 75px;
+      left: 0;
+      padding: 20px 0;
+      gap: 20px;
+      border-top: 2px solid rgb(219, 179, 97);
+    }
+
+    .nav > div > ul.active {
+      display: flex;
+    }
+
+    .nav > div > ul > li {
+      text-align: center;
+    }
+
+    .nav > div > ul > li > ul {
+      position: static;
+      background-color: rgb(173, 97, 97);
+      border-radius: 8px;
+      margin-top: 10px;
+      padding: 8px;
+    }
+
+    .nav > div > ul > li:hover > ul {
+      display: none; /* tắt hover trên mobile */
+    }
+
+    .nav > div > ul > li.open > ul {
+      display: block; /* mở submenu khi click */
+    }
+  }
+    .box{
+      margin-left: 20%;
+      margin-right: 20%;
+      display: block;
+        background-color: lightgray;
+        border-radius: 20px;        
+    }
+    .box > img{
+      width: 100%;
+      border-radius: 20px;
+    }
+     button{
+      border: 0px;
+      background-color: none;
+    }
+    button > img{
+      position: fixed;
+      height: 50px;
+      width: 50px;
+      bottom: 50px;
+      right: 50px;
+    }
+    h1{
+      color: rgb(147, 64, 64);
+      margin-left: 33%;
+      margin-right: 33%;
+    }
+    .text{
+      margin-left: 15%;
+      margin-right: 15%;
+      font-size: 20px;
+    }
+    .box2 > a > img{
+      height: 50px;
+      width: 50px;
+    }
+    .box2{
+      display: flex;
+      margin-left: 40%;
+      margin-right: 40%;
+      justify-content: space-around;
+    }
+</style>
+<body>
+  <div class="nav">
+  <img src="img/bloxfruitsicon.png" alt="blox fruits logo">
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li onclick="toggleSubmenu(this)">Events
+        <ul>
+          <li><a href="50Bparty.html">50B</a></li>
+          <li><a href="BombEvent.html">Bomb</a></li>
+          <li><a href="RipEvent.html">Rip</a></li>
+          <li><a href="PainEvent.html">Pain</a></li>
+          <li><a href="RedEvent.html">Red</a></li>
+          <li><a href="LightningEvent.html">Lightning</a></li>
+        </ul>
+      </li>
+      <li onclick="toggleSubmenu(this)">Products
+        <ul>
+          <li><a href="Plushies.html">Plushies</a></li>
+          <li><a href="Minifigures.html">Minifigures</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="box">
+    <img src="img\bomb.png" alt="Bomb update">
+  </div>
+
+  <h1>Blox Fruits bomb update</h1>
+
+  <p class="text">
+    The Blox Fruits Bomb Event is part of the October 2025 Celebration Event running from September 27 to October 4, centered on Party Island and marking the final week to spend Summer Tokens before they expire. This event features reworked Bomb fruit skins available through the Party Gacha, new PvP arenas for explosive combat, and a Realm Protection mode where Bomb abilities shine in defending the ancient tree.
+  </p>
+
+    <div style="max-width:900px; margin:0 auto;">
+  <iframe
+    width="100%" height="500"
+    src="https://www.youtube.com/embed/3toJR6XwO_E"
+    title="YouTube video player"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+  </div>
+
+  <p class="text">
+    Players can earn exclusive rewards like the Celebration Accessory and revisit past Realm Accessories, while showcasing their builds through newly introduced Player Profiles. The event launched in Vietnam at 10:00 PM ICT on September 27 and ends at 10:43 AM IST on October 4, so now’s the time to dive in and make the most of your Bomb fruit power.
+  </p>
+
+  <button id="scrollTopBtn">
+  <img src="img/top.png" alt="Go to top">
+</button>
+
+  <div class="box2">
+    <a href="https://www.facebook.com/tin.le.160458">
+      <img src="img/facebook.png" alt="Facebook">
+    </a>
+    <a href="https://www.tiktok.com/@tin_gankten5973">
+      <img src="img/tiktok.png" alt="Tiktok">
+    </a>
+    <a href="https://www.youtube.com/@TinLe-m2x">
+      <img src="img/youtube.png" alt="Youtube">
+    </a>
+  </div>
+
+<script>
+      document.getElementById("scrollTopBtn").addEventListener("click", function() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+
+  function toggleMenu() {
+    document.querySelector('.nav > div > ul').classList.toggle('active');
+  }
+
+  function toggleSubmenu(element) {
+    if (window.innerWidth <= 768) {
+      element.classList.toggle('open');
+    }
+  }
+</script>
+
+</body>
+</html>

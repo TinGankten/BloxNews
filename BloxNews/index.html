@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blox News</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/png" href="img/BloxNewsLogo.png">
+  <style>
+  body {
+    background-color: rgb(237, 203, 199);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .nav {
+    display: flex;
+    height: 75px;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgb(135, 68, 68);
+    padding: 0 10%;
+    position: relative;
+  }
+
+  .nav > img {
+    height: 50px;
+    width: 100px;
+  }
+
+  .nav > div > ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+  }
+
+  .nav li {
+    color: rgb(219, 179, 97);
+    font-size: 30px;
+    position: relative;
+  }
+
+  .nav a {
+    color: rgb(219, 179, 97);
+    font-size: 30px;
+  }
+
+  .nav > div > ul > li > ul {
+    display: none;
+    position: absolute;
+    background-color: rgb(173, 97, 97);
+    list-style: none;
+    padding: 10px;
+    border-radius: 10px;
+    top: 100%;
+    left: 0;
+  }
+
+  .nav > div > ul > li:hover > ul {
+    display: block;
+  }
+
+  /* ===== Nút menu (chỉ hiện khi thu nhỏ) ===== */
+  .menu-toggle {
+    display: none;
+    font-size: 35px;
+    color: rgb(219, 179, 97);
+    cursor: pointer;
+  }
+
+  /* ===== Responsive cho màn hình nhỏ ===== */
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: block;
+    }
+
+    .nav > div > ul {
+      display: none;
+      flex-direction: column;
+      background-color: rgb(135, 68, 68);
+      width: 100%;
+      position: absolute;
+      top: 75px;
+      left: 0;
+      padding: 20px 0;
+      gap: 20px;
+      border-top: 2px solid rgb(219, 179, 97);
+    }
+
+    .nav > div > ul.active {
+      display: flex;
+    }
+
+    .nav > div > ul > li {
+      text-align: center;
+    }
+
+    .nav > div > ul > li > ul {
+      position: static;
+      background-color: rgb(173, 97, 97);
+      border-radius: 8px;
+      margin-top: 10px;
+      padding: 8px;
+    }
+
+    .nav > div > ul > li:hover > ul {
+      display: none; /* tắt hover trên mobile */
+    }
+
+    .nav > div > ul > li.open > ul {
+      display: block; /* mở submenu khi click */
+    }
+  }
+    .box{
+      display: block;
+        background-color: rgb(173, 97, 97);
+        width: 750px;
+        border-radius: 20px;
+        margin-left: 5%;        
+    }
+    img{
+      width: 750px;
+      border-radius: 20px;
+    }
+    .title{
+      font-family: Arial, sans-serif;
+      font-size: 40px;
+      padding-left: 3%;
+    }
+    .box > a{
+      color: rgb(235, 214, 118);
+    }
+    .bx{
+      display: flex;
+      gap: 50px;
+    }
+    .box1 > div > a > img{
+      width: 150px;
+      border-radius: 5px;
+    }
+    .box1 > div{
+      display: flex;
+      margin: 10px;
+    }
+    .box1 > div > a{
+      font-size: 20px;
+      background-color: rgb(153, 80, 80);
+      width: 450px;
+      border-radius: 5px;
+      color: rgb(231, 231, 231);
+    }
+    .text{
+      margin-left: 15%;
+      margin-right: 15%;
+      font-size: 20px;
+    }
+    h3{
+      margin-left: 12%;
+    }
+    .box2 > a > img{
+      height: 50px;
+      width: 50px;
+    }
+    .box2{
+      display: flex;
+      margin-left: 40%;
+      margin-right: 40%;
+      justify-content: space-around;
+    }
+    button{
+      border: 0px;
+      background-color: none;
+    }
+    button > img{
+      position: fixed;
+      height: 50px;
+      width: 50px;
+      bottom: 50px;
+      right: 50px;
+    }
+    h3{
+      color: rgb(147, 64, 64);
+    }
+</style>
+<body>
+  <div class="nav">
+  <img src="img/bloxfruitsicon.png" alt="blox fruits logo">
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li onclick="toggleSubmenu(this)">Events
+        <ul>
+          <li><a href="50Bparty.html">50B</a></li>
+          <li><a href="BombEvent.html">Bomb</a></li>
+          <li><a href="RipEvent.html">Rip</a></li>
+          <li><a href="PainEvent.html">Pain</a></li>
+          <li><a href="RedEvent.html">Red</a></li>
+          <li><a href="LightningEvent.html">Lightning</a></li>
+        </ul>
+      </li>
+      <li onclick="toggleSubmenu(this)">Products
+        <ul>
+          <li><a href="Plushies.html">Plushies</a></li>
+          <li><a href="Minifigures.html">Minifigures</a></li>
+        </ul> 
+      </li>
+    </ul>
+  </div>
+</div>
+    
+<div class="bx">
+<div class="box">
+    <img src="img\bloxfruitsnewupdate.png" alt="Upcoming update">
+    <a href="50Bparty.html" class="title">Blox Fruits 6 weeks update has ended?</a>
+  </div>
+  <div class="box1">
+    <div>
+      
+      <a href="BombEvent.html"><img src="img/bomb.png" alt="Bomb event">Blox Fruits Bomb event</a>
+    </div>
+    <div>
+      
+      <a href="RipEvent.html"><img src="img/ripevent.png" alt="Rip event">Blox Fruits Rip event</a>
+    </div>
+    <div>
+      
+      <a href="PainEvent.html"><img src="img/pain.png" alt="Pain event">Blox Fruits Pain event</a>
+    </div>
+    <div>
+      
+      <a href="RedEvent.html"><img src="img/redevent.png" alt="Red event">Blox Fruits Red event</a>
+    </div>
+    <div>
+      
+      <a href="LightningEvent.html"><img src="img/lightning.png" alt="Lightning event">Blox Fruits Lightning event</a>
+    </div>
+  </div>
+  </div>
+  <h3>Introduction to the game</h2>
+  <ul>
+  <li class="text">Blox Fruits is a popular Roblox game where players gain powers from mystical fruits to battle enemies and explore vast seas.</li>
+  <li class="text">In Blox Fruits, you choose to become either a Pirate or a Marine, embarking on a journey to defeat powerful bosses, complete quests, and uncover hidden secrets across multiple islands. The game’s core mechanic revolves around Blox Fruits, magical items that grant unique abilities when consumed. These powers range from elemental attacks to transformations, but they come with a drawback—users take damage when submerged in water.</li>
+  </ul>
+      <div style="max-width:900px; margin:0 auto;">
+  <iframe
+    width="100%" height="500"
+    src="https://www.youtube.com/embed/M3V5GmdqLLI"
+    title="YouTube video player"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+  </div>
+  <h3>Game Highlights</h3>
+  <ul>
+  <li class="text">Role Options: Play as a swordsman, gunner, melee fighter or a fruit user, each with distinct combat styles.</li>
+  <li class="text">Exploration: Sail across three seas—First, Second, and Third—each with increasing difficulty and new content.</li>
+  <li class="text">Fruits: Over 50 types. Fruits vary in rarity from Common to Mythical, affecting their cost and spawn rate.</li>
+  </ul>
+  <h3>Acquisition Methods</h3>
+  <ul>
+  <li class="text">Buy from the Blox Fruit Dealer or Gacha.</li>
+  <li class="text">Find fruits that spawn hourly.</li>  
+  <li class="text">Win them through Factory Raids, Castle Defense, or Sea Events.</li>
+  <li class="text">Trade with other players or receive gifts.</li>
+  </ul>
+  <h3>Latest Update Features</h3>
+  <ul>
+  <li class="text">Submerged Island Expansion</li>
+  <li class="text">New Bomb Fruit Rework + Skins</li>
+  <li class="text">Fishing Tourney Event</li>
+  <li class="text">Enhanced boss battles and new quests</li>
+  </ul>
+  <h3>Gameplay Tips</h3>
+  <ul>
+  <li class="text">Fruits despawn after 20 minutes, so act fast when one appears.</li>
+  <li class="text">The Blox Fruit Dealer restocks every 4 hours, offering random fruits.</li>
+  <li class="text">Some fruits like Dragon  and Kitsune are extremely rare and powerful, often sought after in trades.</li>
+  </ul>
+  <div class="box2">  
+    <a href="https://www.facebook.com/tin.le.160458">
+      <img src="img/facebook.png" alt="Facebook">
+    </a>
+    <a href="https://www.tiktok.com/@tin_gankten5973">
+      <img src="img/tiktok.png" alt="Tiktok">
+    </a>
+    <a href="https://www.youtube.com/@TinLe-m2x">
+      <img src="img/youtube.png" alt="Youtube">
+    </a>
+  </div>
+  <button id="scrollTopBtn">
+  <img src="img/top.png" alt="Go to top">
+</button>
+
+
+  <script>
+      document.getElementById("scrollTopBtn").addEventListener("click", function() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+  function toggleMenu() {
+    document.querySelector('.nav > div > ul').classList.toggle('active');
+  }
+
+  function toggleSubmenu(element) {
+    if (window.innerWidth <= 768) {
+      element.classList.toggle('open');
+    }
+  }
+</script>
+</body>
+</html>
